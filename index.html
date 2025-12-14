@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Avatar Generator - Dave the Diver Style</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="ocean-bg">
+        <div class="bubbles">
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+            <div class="bubble"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1 class="pixel-title">🎮 AI Avatar Generator</h1>
+            <p class="subtitle">Transform your photo into a Dave the Diver style character!</p>
+        </header>
+
+        <main>
+            <section class="upload-section">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-content">
+                        <div class="upload-icon">📸</div>
+                        <h3>Upload Your Photo</h3>
+                        <p>Drag & drop or click to select</p>
+                        <input type="file" id="photoInput" accept="image/*" hidden>
+                    </div>
+                    <div class="preview-container" id="previewContainer" hidden>
+                        <img id="previewImage" alt="Preview">
+                        <button class="remove-btn" id="removeBtn">✕</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="style-options">
+                <h2>Choose Your Style</h2>
+                <div class="style-grid">
+                    <div class="style-card active" data-style="diver">
+                        <div class="style-preview diver-style"></div>
+                        <span>Deep Sea Diver</span>
+                    </div>
+                    <div class="style-card" data-style="sushi">
+                        <div class="style-preview sushi-style"></div>
+                        <span>Sushi Chef</span>
+                    </div>
+                    <div class="style-card" data-style="explorer">
+                        <div class="style-preview explorer-style"></div>
+                        <span>Ocean Explorer</span>
+                    </div>
+                    <div class="style-card" data-style="casual">
+                        <div class="style-preview casual-style"></div>
+                        <span>Casual Beach</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="prompt-section">
+                <h2>🎨 Your AI Generation Prompt</h2>
+                <p class="prompt-intro">Copy this prompt and use it with your favorite AI image generator (DALL-E, Midjourney, Stable Diffusion, etc.)</p>
+
+                <div class="prompt-box">
+                    <div class="prompt-header">
+                        <span class="prompt-label">Generated Prompt</span>
+                        <button class="copy-btn" id="copyBtn">📋 Copy</button>
+                    </div>
+                    <textarea id="promptText" readonly></textarea>
+                </div>
+
+                <div class="prompt-tips">
+                    <h3>💡 Tips for Best Results</h3>
+                    <ul>
+                        <li>Use a clear, front-facing photo with good lighting</li>
+                        <li>For Midjourney, add <code>--ar 1:1 --v 6</code> at the end</li>
+                        <li>For DALL-E, the prompt works as-is</li>
+                        <li>Try adding "pixel art" or "16-bit" for more retro feel</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="examples-section">
+                <h2>🐟 Style Reference</h2>
+                <p>Dave the Diver characters feature:</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">👀</span>
+                        <h4>Big Expressive Eyes</h4>
+                        <p>Large, rounded eyes with simple but charming details</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎨</span>
+                        <h4>Soft Pixel Art</h4>
+                        <p>Chunky pixel aesthetic with smooth color gradients</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">😊</span>
+                        <h4>Chibi Proportions</h4>
+                        <p>Larger head relative to body, cute and approachable</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🌊</span>
+                        <h4>Warm Ocean Palette</h4>
+                        <p>Deep blues, warm corals, and vibrant underwater colors</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Made with 🐠 for avatar enthusiasts</p>
+            <p class="disclaimer">Upload your photo to generate a personalized AI prompt</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
