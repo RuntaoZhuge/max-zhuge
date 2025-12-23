@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Max's Pixel Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Intro/Landing Overlay -->
+  <div class="intro-overlay" id="intro-overlay">
+    <div class="intro-rays"></div>
+    <div class="intro-bubbles" id="intro-bubbles"></div>
+    
+    <div class="intro-content">
+      <!-- Pixel art diver avatar -->
+      <div class="intro-avatar">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <!-- Helmet -->
+          <rect x="10" y="4" width="12" height="12" fill="#ffd93d"/>
+          <rect x="12" y="6" width="8" height="6" fill="#6ec6ff"/>
+          <rect x="12" y="6" width="2" height="2" fill="#fff"/>
+          <!-- Body -->
+          <rect x="11" y="16" width="10" height="8" fill="#ff6b9d"/>
+          <!-- Arms -->
+          <rect x="7" y="16" width="4" height="6" fill="#ff6b9d"/>
+          <rect x="21" y="16" width="4" height="6" fill="#ff6b9d"/>
+          <!-- Hands waving -->
+          <rect x="5" y="14" width="3" height="3" fill="#ffd93d"/>
+          <rect x="24" y="18" width="3" height="3" fill="#ffd93d"/>
+          <!-- Legs -->
+          <rect x="11" y="24" width="4" height="4" fill="#1a4a6e"/>
+          <rect x="17" y="24" width="4" height="4" fill="#1a4a6e"/>
+          <!-- Flippers -->
+          <rect x="9" y="28" width="6" height="2" fill="#2d7d9a"/>
+          <rect x="17" y="28" width="6" height="2" fill="#2d7d9a"/>
+          <!-- Tank -->
+          <rect x="13" y="14" width="6" height="10" fill="#7fdbda"/>
+          <rect x="14" y="13" width="4" height="2" fill="#5ab5b4"/>
+        </svg>
+      </div>
+
+      <h1 class="intro-title">WELCOME TO THE DEPTHS</h1>
+      <p class="intro-subtitle">Chat with Max or dive straight in!</p>
+
+      <!-- Chat container -->
+      <div class="chat-container">
+        <div class="chat-header">
+          <span class="chat-header-title">MAX ZHUGE</span>
+          <span class="chat-status">
+            <span class="status-dot"></span>
+            ONLINE
+          </span>
+        </div>
+        
+        <div class="chat-messages" id="chat-messages">
+          <!-- Messages will be added here dynamically -->
+        </div>
+
+        <div class="quick-actions" id="quick-actions">
+          <button class="quick-action-btn" data-message="Tell me about yourself">ABOUT YOU</button>
+          <button class="quick-action-btn" data-message="What are your main skills?">YOUR SKILLS</button>
+          <button class="quick-action-btn" data-message="What projects have you worked on?">PROJECTS</button>
+          <button class="quick-action-btn" data-message="What's your current role?">CURRENT ROLE</button>
+          <button class="quick-action-btn" data-message="How can I contact you?">CONTACT</button>
+        </div>
+
+        <div class="chat-input-container">
+          <input type="text" class="chat-input" id="chat-input" placeholder="Ask me anything..." autocomplete="off">
+          <button class="chat-send-btn" id="chat-send">SEND</button>
+        </div>
+      </div>
+
+      <div class="intro-actions">
+        <button class="explore-btn" id="explore-btn">🤿 DIVE INTO PORTFOLIO</button>
+        <button class="explore-btn secondary" id="keep-chatting-btn">💬 KEEP CHATTING</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="light-rays"></div>
+  
+  <!-- Depth Indicator -->
+  <div class="depth-indicator">
+    <div class="depth-display"><span id="depth-value">0m</span></div>
+    <div class="depth-track">
+      <div class="depth-markers">
+        <div class="depth-mark"><span>0m</span></div>
+        <div class="depth-mark"><span>50m</span></div>
+        <div class="depth-mark"><span>100m</span></div>
+        <div class="depth-mark"><span>150m</span></div>
+        <div class="depth-mark"><span>200m</span></div>
+      </div>
+      <div class="mini-diver" id="mini-diver">
+        <svg viewBox="0 0 28 28" xmlns="http://www.w3.org/2000/svg">
+          <!-- Mini pixel diver diving down -->
+          <!-- Flippers (top when diving down) -->
+          <rect x="7" y="0" width="5" height="2" fill="#2d7d9a"/>
+          <rect x="16" y="0" width="5" height="2" fill="#2d7d9a"/>
+          <!-- Legs -->
+          <rect x="8" y="2" width="4" height="4" fill="#1a4a6e"/>
+          <rect x="16" y="2" width="4" height="4" fill="#1a4a6e"/>
+          <!-- Body -->
+          <rect x="9" y="6" width="10" height="8" fill="#ff6b9d"/>
+          <!-- Tank on back -->
+          <rect x="11" y="5" width="6" height="8" fill="#7fdbda"/>
+          <rect x="12" y="4" width="4" height="2" fill="#5ab5b4"/>
+          <!-- Arms reaching down -->
+          <rect x="5" y="8" width="4" height="5" fill="#ff6b9d"/>
+          <rect x="19" y="8" width="4" height="5" fill="#ff6b9d"/>
+          <!-- Hands -->
+          <rect x="4" y="12" width="3" height="3" fill="#ffd93d"/>
+          <rect x="21" y="12" width="3" height="3" fill="#ffd93d"/>
+          <!-- Helmet -->
+          <rect x="9" y="14" width="10" height="10" fill="#ffd93d"/>
+          <rect x="11" y="17" width="6" height="5" fill="#6ec6ff"/>
+          <rect x="11" y="17" width="2" height="2" fill="#fff"/>
+          <!-- Bubbles -->
+          <rect x="5" y="6" width="2" height="2" fill="rgba(127,219,218,0.7)"/>
+          <rect x="21" y="4" width="2" height="2" fill="rgba(127,219,218,0.5)"/>
+          <rect x="3" y="2" width="2" height="2" fill="rgba(127,219,218,0.4)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="zone-label" id="zone-label">SURFACE</div>
+  </div>
+  
+  <div class="bubbles" id="bubbles"></div>
+  
+  <div class="fish-container" id="fish"></div>
+  
+  <div class="seaweed-container" id="seaweed"></div>
+
+  <nav>
+    <ul>
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT</a></li>
+      <li><a href="#skills">SKILLS</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="diver-sprite">
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <!-- Pixel art diver -->
+          <!-- Helmet -->
+          <rect x="10" y="4" width="12" height="12" fill="#ffd93d"/>
+          <rect x="12" y="6" width="8" height="6" fill="#6ec6ff"/>
+          <rect x="12" y="6" width="2" height="2" fill="#fff"/>
+          <!-- Body -->
+          <rect x="11" y="16" width="10" height="8" fill="#ff6b9d"/>
+          <!-- Arms -->
+          <rect x="7" y="16" width="4" height="6" fill="#ff6b9d"/>
+          <rect x="21" y="16" width="4" height="6" fill="#ff6b9d"/>
+          <!-- Hands -->
+          <rect x="6" y="20" width="3" height="3" fill="#ffd93d"/>
+          <rect x="23" y="20" width="3" height="3" fill="#ffd93d"/>
+          <!-- Legs -->
+          <rect x="11" y="24" width="4" height="4" fill="#1a4a6e"/>
+          <rect x="17" y="24" width="4" height="4" fill="#1a4a6e"/>
+          <!-- Flippers -->
+          <rect x="9" y="28" width="6" height="2" fill="#2d7d9a"/>
+          <rect x="17" y="28" width="6" height="2" fill="#2d7d9a"/>
+          <!-- Tank -->
+          <rect x="13" y="14" width="6" height="10" fill="#7fdbda"/>
+          <rect x="14" y="13" width="4" height="2" fill="#5ab5b4"/>
+          <!-- Bubbles from tank -->
+          <rect x="18" y="10" width="2" height="2" fill="rgba(127,219,218,0.6)"/>
+          <rect x="21" y="7" width="2" height="2" fill="rgba(127,219,218,0.4)"/>
+          <rect x="20" y="3" width="2" height="2" fill="rgba(127,219,218,0.3)"/>
+        </svg>
+      </div>
+      
+      <h1>MAX ZHUGE</h1>
+      <p class="subtitle">SOLUTION ARCHITECT & PLATFORM ENGINEER</p>
+      <p class="tagline">Diving deep into cloud architecture, surfacing with solutions ☆</p>
+    </section>
+
+    <section id="about">
+      <div class="pixel-box">
+        <h2>ABOUT ME</h2>
+        <p>
+          G'day! I'm a results-driven Solution Architect and Senior Platform Engineer with 5+ years 
+          of experience designing and delivering mission-critical cloud solutions at scale. 
+          Currently leading cloud infrastructure and platform modernization for South Australia's 
+          core transport regulation system.
+        </p>
+        <br>
+        <p>
+          Entrepreneurial at heart — I co-founded REPUP DESIGN (an AI-powered fabric marketplace) 
+          and lead Ailurotech Solutions. I'm passionate about AWS architecture, microservices 
+          transformation, and building AI-powered solutions with AWS Bedrock and LangChain.
+        </p>
+      </div>
+    </section>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value">1.5M+</span>
+        <span class="stat-label">Vehicle Registrations</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">1.3M+</span>
+        <span class="stat-label">License Holders</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">5+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value">2x</span>
+        <span class="stat-label">AWS Certified</span>
+      </div>
+    </div>
+
+    <section id="skills">
+      <div class="pixel-box">
+        <h2>SKILL TREE</h2>
+        <div class="skill-tree">
+          
+          <!-- Cloud & Infrastructure -->
+          <div class="skill-category" data-category="cloud">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">☁️</span>
+                <span class="category-title">CLOUD & INFRASTRUCTURE</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 95%;"></div>
+                </div>
+                <span class="level-text">LV.9</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔶</span>
+                  <span class="skill-item-name">AWS (EC2, ECS, S3, RDS, Lambda, VPC, WAF, CloudFront)</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">📦</span>
+                  <span class="skill-item-name">AWS CDK / CloudFormation / Amplify</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐳</span>
+                  <span class="skill-item-name">Docker</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">☸️</span>
+                  <span class="skill-item-name">Kubernetes</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🌩️</span>
+                  <span class="skill-item-name">Google Cloud Platform</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🟪</span>
+                  <span class="skill-item-name">Terraform</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DevOps & CI/CD -->
+          <div class="skill-category" data-category="devops">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🔄</span>
+                <span class="category-title">DEVOPS & CI/CD</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 90%;"></div>
+                </div>
+                <span class="level-text">LV.9</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🎋</span>
+                  <span class="skill-item-name">Bamboo</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔵</span>
+                  <span class="skill-item-name">Jenkins</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🦊</span>
+                  <span class="skill-item-name">GitLab CI/CD</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐙</span>
+                  <span class="skill-item-name">GitHub Actions</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">⚡</span>
+                  <span class="skill-item-name">Serverless Framework</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">📝</span>
+                  <span class="skill-item-name">Infrastructure as Code</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Application Servers & Runtime -->
+          <div class="skill-category" data-category="servers">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🖥️</span>
+                <span class="category-title">APP SERVERS & RUNTIME</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 95%;"></div>
+                </div>
+                <span class="level-text">LV.9</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🎩</span>
+                  <span class="skill-item-name">JBoss EAP 7.3 / 7.4 / 8.0</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">☕</span>
+                  <span class="skill-item-name">JDK 11 / 17</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐧</span>
+                  <span class="skill-item-name">Amazon Linux 2 / AL23</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Databases -->
+          <div class="skill-category" data-category="databases">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🗄️</span>
+                <span class="category-title">DATABASES</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 88%;"></div>
+                </div>
+                <span class="level-text">LV.8</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐘</span>
+                  <span class="skill-item-name">PostgreSQL</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔴</span>
+                  <span class="skill-item-name">Oracle</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐬</span>
+                  <span class="skill-item-name">MySQL 5.7 / 8.0</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🦭</span>
+                  <span class="skill-item-name">MariaDB</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🍃</span>
+                  <span class="skill-item-name">MongoDB</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🟦</span>
+                  <span class="skill-item-name">Microsoft SQL Server</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend Development -->
+          <div class="skill-category" data-category="backend">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">⚙️</span>
+                <span class="category-title">BACKEND</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 90%;"></div>
+                </div>
+                <span class="level-text">LV.9</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">☕</span>
+                  <span class="skill-item-name">Java (Spring Boot, JavaEE/SE)</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">💚</span>
+                  <span class="skill-item-name">Node.js / Express.js / NestJS</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐍</span>
+                  <span class="skill-item-name">Python</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔷</span>
+                  <span class="skill-item-name">GraphQL</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🌐</span>
+                  <span class="skill-item-name">RESTful APIs</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Frontend Development -->
+          <div class="skill-category" data-category="frontend">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🎨</span>
+                <span class="category-title">FRONTEND</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 85%;"></div>
+                </div>
+                <span class="level-text">LV.8</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">⚛️</span>
+                  <span class="skill-item-name">React.js</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">▲</span>
+                  <span class="skill-item-name">Next.js</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">💚</span>
+                  <span class="skill-item-name">Vue.js</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔷</span>
+                  <span class="skill-item-name">TypeScript</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔴</span>
+                  <span class="skill-item-name">Redux</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Security -->
+          <div class="skill-category" data-category="security">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🔐</span>
+                <span class="category-title">SECURITY</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 88%;"></div>
+                </div>
+                <span class="level-text">LV.8</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🛡️</span>
+                  <span class="skill-item-name">AWS WAF / VPC Security</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔑</span>
+                  <span class="skill-item-name">IAM Policies / Access Management</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔵</span>
+                  <span class="skill-item-name">Azure Active Directory SSO</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🔒</span>
+                  <span class="skill-item-name">OAuth 2.0</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="skill-category" data-category="languages">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">💻</span>
+                <span class="category-title">LANGUAGES</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 92%;"></div>
+                </div>
+                <span class="level-text">LV.9</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🟨</span>
+                  <span class="skill-item-name">JavaScript / TypeScript</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">☕</span>
+                  <span class="skill-item-name">Java</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                    <div class="pip filled max"></div>
+                  </div>
+                  <span class="skill-exp">MAX</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐍</span>
+                  <span class="skill-item-name">Python 2/3</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🟣</span>
+                  <span class="skill-item-name">C#</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐹</span>
+                  <span class="skill-item-name">Go</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🐚</span>
+                  <span class="skill-item-name">Shell / Bash</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">📊</span>
+                  <span class="skill-item-name">SQL / YAML</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mobile & AI/ML -->
+          <div class="skill-category" data-category="ai">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">🤖</span>
+                <span class="category-title">MOBILE & AI/ML</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 80%;"></div>
+                </div>
+                <span class="level-text">LV.8</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🎯</span>
+                  <span class="skill-item-name">Flutter</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">⚛️</span>
+                  <span class="skill-item-name">React Native</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">3/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🧠</span>
+                  <span class="skill-item-name">AWS Bedrock</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🦜</span>
+                  <span class="skill-item-name">LangChain</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">✨</span>
+                  <span class="skill-item-name">Generative AI / Chatbots</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Methodologies -->
+          <div class="skill-category" data-category="methods">
+            <div class="skill-category-header">
+              <div class="category-info">
+                <span class="category-icon">📋</span>
+                <span class="category-title">METHODOLOGIES</span>
+              </div>
+              <div class="category-level">
+                <div class="category-xp-bar">
+                  <div class="category-xp-fill" style="width: 85%;"></div>
+                </div>
+                <span class="level-text">LV.8</span>
+                <span class="expand-icon">►</span>
+              </div>
+            </div>
+            <div class="skill-items">
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🏃</span>
+                  <span class="skill-item-name">Agile / Scrum</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                  </div>
+                  <span class="skill-exp">5/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">📌</span>
+                  <span class="skill-item-name">Kanban</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+              <div class="skill-item">
+                <div class="skill-item-info">
+                  <span class="skill-item-icon">🧪</span>
+                  <span class="skill-item-name">TDD / BDD</span>
+                </div>
+                <div class="skill-level-bar">
+                  <div class="level-pips">
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip filled"></div>
+                    <div class="pip"></div>
+                  </div>
+                  <span class="skill-exp">4/5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Skill tree footer -->
+        <div class="skill-tree-footer">
+          <span class="total-skills">50+ SKILLS UNLOCKED</span>
+          <div class="skill-points">
+            <span class="points-icon">⭐</span>
+            <span>TOTAL XP: 12,500</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="pixel-box">
+        <h2>STORYLINE</h2>
+        
+        <div class="storyline-timeline">
+          <!-- Senior Platform Engineer - DIT -->
+          <div class="storyline-card" onclick="openModal('dit')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">🏛️</span>
+                Senior Platform Engineer
+              </div>
+              <span class="storyline-date">AUG 2023 - PRESENT</span>
+            </div>
+            <div class="storyline-company">Department for Infrastructure and Transport, Government of SA</div>
+            <p class="storyline-preview">
+              Leading cloud infrastructure for TRUMPS — South Australia's mission-critical transport regulation system serving 1.5M+ vehicle registrations.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">AWS</span>
+              <span class="storyline-tag">JBOSS EAP</span>
+              <span class="storyline-tag">POSTGRESQL</span>
+              <span class="storyline-tag">CI/CD</span>
+            </div>
+          </div>
+
+          <!-- Tech Lead - Ailurotech -->
+          <div class="storyline-card" onclick="openModal('ailurotech')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">🚀</span>
+                Tech Lead & Founder
+              </div>
+              <span class="storyline-date">ONGOING</span>
+            </div>
+            <div class="storyline-company">Ailurotech Solutions</div>
+            <p class="storyline-preview">
+              Leading a team delivering cloud solutions for clients across digital marketing and enterprise cloud migrations.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">AWS</span>
+              <span class="storyline-tag">AI CHATBOTS</span>
+              <span class="storyline-tag">CONSULTING</span>
+            </div>
+          </div>
+
+          <!-- Co-Founder - REPUP -->
+          <div class="storyline-card" onclick="openModal('repup')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">🎨</span>
+                Solution Architect & Co-Founder
+              </div>
+              <span class="storyline-date">ONGOING</span>
+            </div>
+            <div class="storyline-company">REPUP DESIGN</div>
+            <p class="storyline-preview">
+              Co-founded an AI-powered intent-driven marketplace connecting fabric designers with suppliers through intelligent matching.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">AWS ECS</span>
+              <span class="storyline-tag">LANGCHAIN</span>
+              <span class="storyline-tag">POSTGRESQL</span>
+            </div>
+          </div>
+
+          <!-- Flinders University -->
+          <div class="storyline-card" onclick="openModal('flinders')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">🏥</span>
+                Software Engineer
+              </div>
+              <span class="storyline-date">JUL 2023 - FEB 2025</span>
+            </div>
+            <div class="storyline-company">Flinders University, School of Public Health and Medicine</div>
+            <p class="storyline-preview">
+              Developed AI-powered healthcare applications including clinician decision support tools and stroke rehabilitation systems.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">FLUTTER</span>
+              <span class="storyline-tag">AWS BEDROCK</span>
+              <span class="storyline-tag">REACT</span>
+            </div>
+          </div>
+
+          <!-- Trellis Technology -->
+          <div class="storyline-card" onclick="openModal('trellis')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">💼</span>
+                Full Stack Software Engineer
+              </div>
+              <span class="storyline-date">NOV 2022 - PRESENT</span>
+            </div>
+            <div class="storyline-company">Trellis Technology Pty Ltd</div>
+            <p class="storyline-preview">
+              Leading microservices transformation, refactoring monolithic systems into scalable distributed architecture.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">GRAPHQL</span>
+              <span class="storyline-tag">PYTHON</span>
+              <span class="storyline-tag">MARIADB</span>
+            </div>
+          </div>
+
+          <!-- The Digital Embassy -->
+          <div class="storyline-card" onclick="openModal('digitalembassy')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">🌐</span>
+                Full Stack Software Engineer
+              </div>
+              <span class="storyline-date">APR - OCT 2022</span>
+            </div>
+            <div class="storyline-company">The Digital Embassy</div>
+            <p class="storyline-preview">
+              Developed full-stack corporate websites and digital projects across diverse industries and technology stacks.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">FULL STACK</span>
+              <span class="storyline-tag">WEB SECURITY</span>
+            </div>
+          </div>
+
+          <!-- JR Academy -->
+          <div class="storyline-card" onclick="openModal('jracademy')">
+            <div class="timeline-dot"></div>
+            <div class="storyline-header">
+              <div class="storyline-role">
+                <span class="storyline-role-icon">📚</span>
+                Full Stack Developer
+              </div>
+              <span class="storyline-date">OCT 2021 - MAR 2022</span>
+            </div>
+            <div class="storyline-company">JR Academy</div>
+            <p class="storyline-preview">
+              Built MERN stack platforms with Azure integration, OAuth 2.0 authentication, and CI/CD pipelines.
+            </p>
+            <div class="storyline-tags">
+              <span class="storyline-tag">MERN</span>
+              <span class="storyline-tag">AZURE</span>
+              <span class="storyline-tag">AWS AMPLIFY</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="pixel-box">
+        <h2>SEND A MESSAGE IN A BOTTLE</h2>
+        <p style="text-align: center; margin-bottom: 24px;">
+          Always happy to chat about cloud architecture, enterprise systems, or that rare fish you just caught!
+        </p>
+        <div class="contact-links">
+          <a href="mailto:zhugeruntao@gmail.com" class="contact-btn">EMAIL</a>
+          <a href="https://www.linkedin.com/in/max-zhuge/" class="contact-btn secondary">LINKEDIN</a>
+          <a href="https://github.com/RuntaoZhuge" class="contact-btn tertiary">GITHUB</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+        <p class="modal-date" id="modal-date"></p>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>CRAFTED WITH ♥ IN SOUTH AUSTRALIA • 2025</p>
+  </footer>
+
+  <div class="treasure" onclick="this.textContent = this.textContent === '🎁' ? '✨' : '🎁'" title="Click me!">🎁</div>
+
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
